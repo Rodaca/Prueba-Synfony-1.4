@@ -1,0 +1,39 @@
+# You can find more information about this file on the symfony website:
+# http://www.symfony-project.org/reference/1_4/en/10-Routing
+
+# Ruta para tu login personalizado
+default_login:
+  url:   /login
+  param: { module: default, action: login }
+
+# Ruta para la página principal (después del login)
+crear_usuario:
+  url:   /usuario/nuevo
+  param: { module: default, action: crearUsuario }
+  
+homepage:
+  url:   /
+  param: { module: inicio, action: index }
+
+
+
+# Rutas del plugin sfGuard
+sf_guard_signin:
+  url:   /guard/login
+  param: { module: sfGuardAuth, action: signin }
+
+sf_guard_signout:
+  url:   /guard/logout
+  param: { module: sfGuardAuth, action: signout }
+
+cita_print:
+  url:   /cita/print/:id
+  param: { module: cita, action: print }
+
+# Reglas genéricas (manténlas al final)
+default_index:
+  url:   /:module
+  param: { action: index }
+
+default:
+  url:   /:module/:action/*
